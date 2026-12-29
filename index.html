@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Spice Cafe</title>
+    <style>
+        :root {
+            --bg: #f6f4f1;
+            --card: #fff;
+            --ink: #1c1917;
+            --mut: #78716c;
+            --line: #e7e5e4;
+            --acc: #c2410c;
+            --soft: #fff1e8
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.5 system-ui, -apple-system, sans-serif
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: inherit
+        }
+
+        button,
+        .btn {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 13px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: inline-block
+        }
+
+        button:hover {
+            border-color: var(--acc)
+        }
+
+        button.p {
+            background: var(--acc);
+            border-color: var(--acc);
+            color: #fff;
+            font-weight: 600
+        }
+
+        button:disabled {
+            opacity: .5
+        }
+
+        input {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 9px 11px;
+            width: 100%
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            margin: 8px 0
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .grow {
+            flex: 1;
+            min-width: 0
+        }
+
+        .mut {
+            color: var(--mut)
+        }
+
+        .c {
+            text-align: center
+        }
+
+        .chip {
+            background: var(--soft);
+            color: var(--acc);
+            border-radius: 99px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .entry {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            align-items: stretch;
+            padding: 8vh 14px
+        }
+
+        .login {
+            width: 340px;
+            max-width: 100%;
+            margin: 0;
+            padding: 24px
+        }
+
+        .login input {
+            margin: 6px 0
+        }
+
+        .shell {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            min-height: 100vh
+        }
+
+        aside {
+            background: #1c1917;
+            color: #fff;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: sticky;
+            top: 0;
+            height: 100vh
+        }
+
+        aside button {
+            background: none;
+            border: 0;
+            color: #d6d3d1;
+            text-align: left;
+            display: flex;
+            justify-content: space-between
+        }
+
+        aside button.on {
+            background: var(--acc);
+            color: #fff
+        }
+
+        aside i {
+            font-style: normal;
+            background: #fff;
+            color: var(--acc);
+            border-radius: 99px;
+            padding: 0 8px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1100px;
+            width: 100%
+        }
+
+        h2 {
+            margin: 0 0 10px
+        }
+
+        .stats {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))
+        }
+
+        .stats b {
+            display: block;
+            font-size: 24px
+        }
+
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 170px
+        }
+
+        .bars div {
+            flex: 1;
+            text-align: center;
+            font-size: 11px
+        }
+
+        .bars i {
+            display: block;
+            background: var(--acc);
+            border-radius: 6px 6px 0 0;
+            margin: 3px 0
+        }
+
+        @media(max-width:760px) {
+            .shell {
+                display: block
+            }
+
+            aside {
+                position: static;
+                height: auto;
+                flex-direction: row;
+                overflow: auto;
+                padding: 8px
+            }
+
+            aside b,
+            aside .grow {
+                display: none
+            }
+
+            aside button {
+                white-space: nowrap;
+                gap: 6px
+            }
+
+            main {
+                padding: 12px
+            }
+        }
+
+        .customer {
+            max-width: 440px;
+            margin: auto;
+            padding: 16px
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px
+        }
+
+        .tiles button {
+            padding: 22px 8px;
+            font-weight: 600;
+            font-size: 15px
+        }
+
+        .tiles span {
+            display: block;
+            font-size: 30px
+        }
+
+        .steps {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px
+        }
+
+        .steps span {
+            flex: 1;
+            font-size: 11px;
+            text-align: center;
+            border-top: 4px solid var(--line);
+            color: var(--mut)
+        }
+
+        .steps .d {
+            border-color: var(--acc);
+            color: var(--ink)
+        }
+
+        .scroll {
+            overflow: auto;
+            max-height: 70vh
+        }
+
+        table {
+            border-collapse: collapse;
+            font-size: 12px;
+            width: 100%;
+            background: #fff
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 5px 8px;
+            white-space: nowrap;
+            text-align: left
+        }
+
+        th {
+            background: #e8f5e9;
+            position: sticky;
+            top: 0
+        }
+
+        .pop {
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            display: grid;
+            place-items: center;
+            z-index: 3
+        }
+
+        .pop>div {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            width: min(300px, 90%)
+        }
+
+        .msg {
+            padding: 9px 13px;
+            border-radius: 12px;
+            background: var(--soft);
+            margin: 7px 0;
+            width: fit-content;
+            max-width: 90%;
+            white-space: pre-line
+        }
+
+        .msg.me {
+            margin-left: auto;
+            background: var(--ink);
+            color: #fff
+        }
+
+        #chat {
+            height: 52vh;
+            overflow: auto
+        }
+
+        .tiles button:first-child {
+            grid-column: 1/-1
+        }
+
+        .customer {
+            padding-bottom: 80px
+        }
+
+        .tab {
+            position: fixed;
+            right: 0;
+            bottom: 90px;
+            border-radius: 12px 0 0 12px;
+            z-index: 1
+        }
+
+        .shade {
+            position: fixed;
+            inset: 0;
+            background: #0006;
+            z-index: 2
+        }
+
+        .drawer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(320px, 88%);
+            background: var(--bg);
+            padding: 14px;
+            overflow: auto
+        }
+
+        .stars button {
+            font-size: 30px;
+            border: 0;
+            background: none;
+            padding: 2px
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1c1917;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 10px;
+            display: none;
+            z-index: 9
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <div id="pop"></div>
+    <div id="toast" role="status"></div>
+    <script>var QRCode; !function () { function a(a) { this.mode = c.MODE_8BIT_BYTE, this.data = a, this.parsedData = []; for (var b = [], d = 0, e = this.data.length; e > d; d++) { var f = this.data.charCodeAt(d); f > 65536 ? (b[0] = 240 | (1835008 & f) >>> 18, b[1] = 128 | (258048 & f) >>> 12, b[2] = 128 | (4032 & f) >>> 6, b[3] = 128 | 63 & f) : f > 2048 ? (b[0] = 224 | (61440 & f) >>> 12, b[1] = 128 | (4032 & f) >>> 6, b[2] = 128 | 63 & f) : f > 128 ? (b[0] = 192 | (1984 & f) >>> 6, b[1] = 128 | 63 & f) : b[0] = f, this.parsedData = this.parsedData.concat(b) } this.parsedData.length != this.data.length && (this.parsedData.unshift(191), this.parsedData.unshift(187), this.parsedData.unshift(239)) } function b(a, b) { this.typeNumber = a, this.errorCorrectLevel = b, this.modules = null, this.moduleCount = 0, this.dataCache = null, this.dataList = [] } function i(a, b) { if (void 0 == a.length) throw new Error(a.length + "/" + b); for (var c = 0; c < a.length && 0 == a[c];)c++; this.num = new Array(a.length - c + b); for (var d = 0; d < a.length - c; d++)this.num[d] = a[d + c] } function j(a, b) { this.totalCount = a, this.dataCount = b } function k() { this.buffer = [], this.length = 0 } function m() { return "undefined" != typeof CanvasRenderingContext2D } function n() { var a = !1, b = navigator.userAgent; return /android/i.test(b) && (a = !0, aMat = b.toString().match(/android ([0-9]\.[0-9])/i), aMat && aMat[1] && (a = parseFloat(aMat[1]))), a } function r(a, b) { for (var c = 1, e = s(a), f = 0, g = l.length; g >= f; f++) { var h = 0; switch (b) { case d.L: h = l[f][0]; break; case d.M: h = l[f][1]; break; case d.Q: h = l[f][2]; break; case d.H: h = l[f][3] }if (h >= e) break; c++ } if (c > l.length) throw new Error("Too long data"); return c } function s(a) { var b = encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g, "a"); return b.length + (b.length != a ? 3 : 0) } a.prototype = { getLength: function () { return this.parsedData.length }, write: function (a) { for (var b = 0, c = this.parsedData.length; c > b; b++)a.put(this.parsedData[b], 8) } }, b.prototype = { addData: function (b) { var c = new a(b); this.dataList.push(c), this.dataCache = null }, isDark: function (a, b) { if (0 > a || this.moduleCount <= a || 0 > b || this.moduleCount <= b) throw new Error(a + "," + b); return this.modules[a][b] }, getModuleCount: function () { return this.moduleCount }, make: function () { this.makeImpl(!1, this.getBestMaskPattern()) }, makeImpl: function (a, c) { this.moduleCount = 4 * this.typeNumber + 17, this.modules = new Array(this.moduleCount); for (var d = 0; d < this.moduleCount; d++) { this.modules[d] = new Array(this.moduleCount); for (var e = 0; e < this.moduleCount; e++)this.modules[d][e] = null } this.setupPositionProbePattern(0, 0), this.setupPositionProbePattern(this.moduleCount - 7, 0), this.setupPositionProbePattern(0, this.moduleCount - 7), this.setupPositionAdjustPattern(), this.setupTimingPattern(), this.setupTypeInfo(a, c), this.typeNumber >= 7 && this.setupTypeNumber(a), null == this.dataCache && (this.dataCache = b.createData(this.typeNumber, this.errorCorrectLevel, this.dataList)), this.mapData(this.dataCache, c) }, setupPositionProbePattern: function (a, b) { for (var c = -1; 7 >= c; c++)if (!(-1 >= a + c || this.moduleCount <= a + c)) for (var d = -1; 7 >= d; d++)-1 >= b + d || this.moduleCount <= b + d || (this.modules[a + c][b + d] = c >= 0 && 6 >= c && (0 == d || 6 == d) || d >= 0 && 6 >= d && (0 == c || 6 == c) || c >= 2 && 4 >= c && d >= 2 && 4 >= d ? !0 : !1) }, getBestMaskPattern: function () { for (var a = 0, b = 0, c = 0; 8 > c; c++) { this.makeImpl(!0, c); var d = f.getLostPoint(this); (0 == c || a > d) && (a = d, b = c) } return b }, createMovieClip: function (a, b, c) { var d = a.createEmptyMovieClip(b, c), e = 1; this.make(); for (var f = 0; f < this.modules.length; f++)for (var g = f * e, h = 0; h < this.modules[f].length; h++) { var i = h * e, j = this.modules[f][h]; j && (d.beginFill(0, 100), d.moveTo(i, g), d.lineTo(i + e, g), d.lineTo(i + e, g + e), d.lineTo(i, g + e), d.endFill()) } return d }, setupTimingPattern: function () { for (var a = 8; a < this.moduleCount - 8; a++)null == this.modules[a][6] && (this.modules[a][6] = 0 == a % 2); for (var b = 8; b < this.moduleCount - 8; b++)null == this.modules[6][b] && (this.modules[6][b] = 0 == b % 2) }, setupPositionAdjustPattern: function () { for (var a = f.getPatternPosition(this.typeNumber), b = 0; b < a.length; b++)for (var c = 0; c < a.length; c++) { var d = a[b], e = a[c]; if (null == this.modules[d][e]) for (var g = -2; 2 >= g; g++)for (var h = -2; 2 >= h; h++)this.modules[d + g][e + h] = -2 == g || 2 == g || -2 == h || 2 == h || 0 == g && 0 == h ? !0 : !1 } }, setupTypeNumber: function (a) { for (var b = f.getBCHTypeNumber(this.typeNumber), c = 0; 18 > c; c++) { var d = !a && 1 == (1 & b >> c); this.modules[Math.floor(c / 3)][c % 3 + this.moduleCount - 8 - 3] = d } for (var c = 0; 18 > c; c++) { var d = !a && 1 == (1 & b >> c); this.modules[c % 3 + this.moduleCount - 8 - 3][Math.floor(c / 3)] = d } }, setupTypeInfo: function (a, b) { for (var c = this.errorCorrectLevel << 3 | b, d = f.getBCHTypeInfo(c), e = 0; 15 > e; e++) { var g = !a && 1 == (1 & d >> e); 6 > e ? this.modules[e][8] = g : 8 > e ? this.modules[e + 1][8] = g : this.modules[this.moduleCount - 15 + e][8] = g } for (var e = 0; 15 > e; e++) { var g = !a && 1 == (1 & d >> e); 8 > e ? this.modules[8][this.moduleCount - e - 1] = g : 9 > e ? this.modules[8][15 - e - 1 + 1] = g : this.modules[8][15 - e - 1] = g } this.modules[this.moduleCount - 8][8] = !a }, mapData: function (a, b) { for (var c = -1, d = this.moduleCount - 1, e = 7, g = 0, h = this.moduleCount - 1; h > 0; h -= 2)for (6 == h && h--; ;) { for (var i = 0; 2 > i; i++)if (null == this.modules[d][h - i]) { var j = !1; g < a.length && (j = 1 == (1 & a[g] >>> e)); var k = f.getMask(b, d, h - i); k && (j = !j), this.modules[d][h - i] = j, e--, -1 == e && (g++, e = 7) } if (d += c, 0 > d || this.moduleCount <= d) { d -= c, c = -c; break } } } }, b.PAD0 = 236, b.PAD1 = 17, b.createData = function (a, c, d) { for (var e = j.getRSBlocks(a, c), g = new k, h = 0; h < d.length; h++) { var i = d[h]; g.put(i.mode, 4), g.put(i.getLength(), f.getLengthInBits(i.mode, a)), i.write(g) } for (var l = 0, h = 0; h < e.length; h++)l += e[h].dataCount; if (g.getLengthInBits() > 8 * l) throw new Error("code length overflow. (" + g.getLengthInBits() + ">" + 8 * l + ")"); for (g.getLengthInBits() + 4 <= 8 * l && g.put(0, 4); 0 != g.getLengthInBits() % 8;)g.putBit(!1); for (; ;) { if (g.getLengthInBits() >= 8 * l) break; if (g.put(b.PAD0, 8), g.getLengthInBits() >= 8 * l) break; g.put(b.PAD1, 8) } return b.createBytes(g, e) }, b.createBytes = function (a, b) { for (var c = 0, d = 0, e = 0, g = new Array(b.length), h = new Array(b.length), j = 0; j < b.length; j++) { var k = b[j].dataCount, l = b[j].totalCount - k; d = Math.max(d, k), e = Math.max(e, l), g[j] = new Array(k); for (var m = 0; m < g[j].length; m++)g[j][m] = 255 & a.buffer[m + c]; c += k; var n = f.getErrorCorrectPolynomial(l), o = new i(g[j], n.getLength() - 1), p = o.mod(n); h[j] = new Array(n.getLength() - 1); for (var m = 0; m < h[j].length; m++) { var q = m + p.getLength() - h[j].length; h[j][m] = q >= 0 ? p.get(q) : 0 } } for (var r = 0, m = 0; m < b.length; m++)r += b[m].totalCount; for (var s = new Array(r), t = 0, m = 0; d > m; m++)for (var j = 0; j < b.length; j++)m < g[j].length && (s[t++] = g[j][m]); for (var m = 0; e > m; m++)for (var j = 0; j < b.length; j++)m < h[j].length && (s[t++] = h[j][m]); return s }; for (var c = { MODE_NUMBER: 1, MODE_ALPHA_NUM: 2, MODE_8BIT_BYTE: 4, MODE_KANJI: 8 }, d = { L: 1, M: 0, Q: 3, H: 2 }, e = { PATTERN000: 0, PATTERN001: 1, PATTERN010: 2, PATTERN011: 3, PATTERN100: 4, PATTERN101: 5, PATTERN110: 6, PATTERN111: 7 }, f = { PATTERN_POSITION_TABLE: [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90], [6, 28, 50, 72, 94], [6, 26, 50, 74, 98], [6, 30, 54, 78, 102], [6, 28, 54, 80, 106], [6, 32, 58, 84, 110], [6, 30, 58, 86, 114], [6, 34, 62, 90, 118], [6, 26, 50, 74, 98, 122], [6, 30, 54, 78, 102, 126], [6, 26, 52, 78, 104, 130], [6, 30, 56, 82, 108, 134], [6, 34, 60, 86, 112, 138], [6, 30, 58, 86, 114, 142], [6, 34, 62, 90, 118, 146], [6, 30, 54, 78, 102, 126, 150], [6, 24, 50, 76, 102, 128, 154], [6, 28, 54, 80, 106, 132, 158], [6, 32, 58, 84, 110, 136, 162], [6, 26, 54, 82, 110, 138, 166], [6, 30, 58, 86, 114, 142, 170]], G15: 1335, G18: 7973, G15_MASK: 21522, getBCHTypeInfo: function (a) { for (var b = a << 10; f.getBCHDigit(b) - f.getBCHDigit(f.G15) >= 0;)b ^= f.G15 << f.getBCHDigit(b) - f.getBCHDigit(f.G15); return (a << 10 | b) ^ f.G15_MASK }, getBCHTypeNumber: function (a) { for (var b = a << 12; f.getBCHDigit(b) - f.getBCHDigit(f.G18) >= 0;)b ^= f.G18 << f.getBCHDigit(b) - f.getBCHDigit(f.G18); return a << 12 | b }, getBCHDigit: function (a) { for (var b = 0; 0 != a;)b++, a >>>= 1; return b }, getPatternPosition: function (a) { return f.PATTERN_POSITION_TABLE[a - 1] }, getMask: function (a, b, c) { switch (a) { case e.PATTERN000: return 0 == (b + c) % 2; case e.PATTERN001: return 0 == b % 2; case e.PATTERN010: return 0 == c % 3; case e.PATTERN011: return 0 == (b + c) % 3; case e.PATTERN100: return 0 == (Math.floor(b / 2) + Math.floor(c / 3)) % 2; case e.PATTERN101: return 0 == b * c % 2 + b * c % 3; case e.PATTERN110: return 0 == (b * c % 2 + b * c % 3) % 2; case e.PATTERN111: return 0 == (b * c % 3 + (b + c) % 2) % 2; default: throw new Error("bad maskPattern:" + a) } }, getErrorCorrectPolynomial: function (a) { for (var b = new i([1], 0), c = 0; a > c; c++)b = b.multiply(new i([1, g.gexp(c)], 0)); return b }, getLengthInBits: function (a, b) { if (b >= 1 && 10 > b) switch (a) { case c.MODE_NUMBER: return 10; case c.MODE_ALPHA_NUM: return 9; case c.MODE_8BIT_BYTE: return 8; case c.MODE_KANJI: return 8; default: throw new Error("mode:" + a) } else if (27 > b) switch (a) { case c.MODE_NUMBER: return 12; case c.MODE_ALPHA_NUM: return 11; case c.MODE_8BIT_BYTE: return 16; case c.MODE_KANJI: return 10; default: throw new Error("mode:" + a) } else { if (!(41 > b)) throw new Error("type:" + b); switch (a) { case c.MODE_NUMBER: return 14; case c.MODE_ALPHA_NUM: return 13; case c.MODE_8BIT_BYTE: return 16; case c.MODE_KANJI: return 12; default: throw new Error("mode:" + a) } } }, getLostPoint: function (a) { for (var b = a.getModuleCount(), c = 0, d = 0; b > d; d++)for (var e = 0; b > e; e++) { for (var f = 0, g = a.isDark(d, e), h = -1; 1 >= h; h++)if (!(0 > d + h || d + h >= b)) for (var i = -1; 1 >= i; i++)0 > e + i || e + i >= b || (0 != h || 0 != i) && g == a.isDark(d + h, e + i) && f++; f > 5 && (c += 3 + f - 5) } for (var d = 0; b - 1 > d; d++)for (var e = 0; b - 1 > e; e++) { var j = 0; a.isDark(d, e) && j++, a.isDark(d + 1, e) && j++, a.isDark(d, e + 1) && j++, a.isDark(d + 1, e + 1) && j++, (0 == j || 4 == j) && (c += 3) } for (var d = 0; b > d; d++)for (var e = 0; b - 6 > e; e++)a.isDark(d, e) && !a.isDark(d, e + 1) && a.isDark(d, e + 2) && a.isDark(d, e + 3) && a.isDark(d, e + 4) && !a.isDark(d, e + 5) && a.isDark(d, e + 6) && (c += 40); for (var e = 0; b > e; e++)for (var d = 0; b - 6 > d; d++)a.isDark(d, e) && !a.isDark(d + 1, e) && a.isDark(d + 2, e) && a.isDark(d + 3, e) && a.isDark(d + 4, e) && !a.isDark(d + 5, e) && a.isDark(d + 6, e) && (c += 40); for (var k = 0, e = 0; b > e; e++)for (var d = 0; b > d; d++)a.isDark(d, e) && k++; var l = Math.abs(100 * k / b / b - 50) / 5; return c += 10 * l } }, g = { glog: function (a) { if (1 > a) throw new Error("glog(" + a + ")"); return g.LOG_TABLE[a] }, gexp: function (a) { for (; 0 > a;)a += 255; for (; a >= 256;)a -= 255; return g.EXP_TABLE[a] }, EXP_TABLE: new Array(256), LOG_TABLE: new Array(256) }, h = 0; 8 > h; h++)g.EXP_TABLE[h] = 1 << h; for (var h = 8; 256 > h; h++)g.EXP_TABLE[h] = g.EXP_TABLE[h - 4] ^ g.EXP_TABLE[h - 5] ^ g.EXP_TABLE[h - 6] ^ g.EXP_TABLE[h - 8]; for (var h = 0; 255 > h; h++)g.LOG_TABLE[g.EXP_TABLE[h]] = h; i.prototype = { get: function (a) { return this.num[a] }, getLength: function () { return this.num.length }, multiply: function (a) { for (var b = new Array(this.getLength() + a.getLength() - 1), c = 0; c < this.getLength(); c++)for (var d = 0; d < a.getLength(); d++)b[c + d] ^= g.gexp(g.glog(this.get(c)) + g.glog(a.get(d))); return new i(b, 0) }, mod: function (a) { if (this.getLength() - a.getLength() < 0) return this; for (var b = g.glog(this.get(0)) - g.glog(a.get(0)), c = new Array(this.getLength()), d = 0; d < this.getLength(); d++)c[d] = this.get(d); for (var d = 0; d < a.getLength(); d++)c[d] ^= g.gexp(g.glog(a.get(d)) + b); return new i(c, 0).mod(a) } }, j.RS_BLOCK_TABLE = [[1, 26, 19], [1, 26, 16], [1, 26, 13], [1, 26, 9], [1, 44, 34], [1, 44, 28], [1, 44, 22], [1, 44, 16], [1, 70, 55], [1, 70, 44], [2, 35, 17], [2, 35, 13], [1, 100, 80], [2, 50, 32], [2, 50, 24], [4, 25, 9], [1, 134, 108], [2, 67, 43], [2, 33, 15, 2, 34, 16], [2, 33, 11, 2, 34, 12], [2, 86, 68], [4, 43, 27], [4, 43, 19], [4, 43, 15], [2, 98, 78], [4, 49, 31], [2, 32, 14, 4, 33, 15], [4, 39, 13, 1, 40, 14], [2, 121, 97], [2, 60, 38, 2, 61, 39], [4, 40, 18, 2, 41, 19], [4, 40, 14, 2, 41, 15], [2, 146, 116], [3, 58, 36, 2, 59, 37], [4, 36, 16, 4, 37, 17], [4, 36, 12, 4, 37, 13], [2, 86, 68, 2, 87, 69], [4, 69, 43, 1, 70, 44], [6, 43, 19, 2, 44, 20], [6, 43, 15, 2, 44, 16], [4, 101, 81], [1, 80, 50, 4, 81, 51], [4, 50, 22, 4, 51, 23], [3, 36, 12, 8, 37, 13], [2, 116, 92, 2, 117, 93], [6, 58, 36, 2, 59, 37], [4, 46, 20, 6, 47, 21], [7, 42, 14, 4, 43, 15], [4, 133, 107], [8, 59, 37, 1, 60, 38], [8, 44, 20, 4, 45, 21], [12, 33, 11, 4, 34, 12], [3, 145, 115, 1, 146, 116], [4, 64, 40, 5, 65, 41], [11, 36, 16, 5, 37, 17], [11, 36, 12, 5, 37, 13], [5, 109, 87, 1, 110, 88], [5, 65, 41, 5, 66, 42], [5, 54, 24, 7, 55, 25], [11, 36, 12], [5, 122, 98, 1, 123, 99], [7, 73, 45, 3, 74, 46], [15, 43, 19, 2, 44, 20], [3, 45, 15, 13, 46, 16], [1, 135, 107, 5, 136, 108], [10, 74, 46, 1, 75, 47], [1, 50, 22, 15, 51, 23], [2, 42, 14, 17, 43, 15], [5, 150, 120, 1, 151, 121], [9, 69, 43, 4, 70, 44], [17, 50, 22, 1, 51, 23], [2, 42, 14, 19, 43, 15], [3, 141, 113, 4, 142, 114], [3, 70, 44, 11, 71, 45], [17, 47, 21, 4, 48, 22], [9, 39, 13, 16, 40, 14], [3, 135, 107, 5, 136, 108], [3, 67, 41, 13, 68, 42], [15, 54, 24, 5, 55, 25], [15, 43, 15, 10, 44, 16], [4, 144, 116, 4, 145, 117], [17, 68, 42], [17, 50, 22, 6, 51, 23], [19, 46, 16, 6, 47, 17], [2, 139, 111, 7, 140, 112], [17, 74, 46], [7, 54, 24, 16, 55, 25], [34, 37, 13], [4, 151, 121, 5, 152, 122], [4, 75, 47, 14, 76, 48], [11, 54, 24, 14, 55, 25], [16, 45, 15, 14, 46, 16], [6, 147, 117, 4, 148, 118], [6, 73, 45, 14, 74, 46], [11, 54, 24, 16, 55, 25], [30, 46, 16, 2, 47, 17], [8, 132, 106, 4, 133, 107], [8, 75, 47, 13, 76, 48], [7, 54, 24, 22, 55, 25], [22, 45, 15, 13, 46, 16], [10, 142, 114, 2, 143, 115], [19, 74, 46, 4, 75, 47], [28, 50, 22, 6, 51, 23], [33, 46, 16, 4, 47, 17], [8, 152, 122, 4, 153, 123], [22, 73, 45, 3, 74, 46], [8, 53, 23, 26, 54, 24], [12, 45, 15, 28, 46, 16], [3, 147, 117, 10, 148, 118], [3, 73, 45, 23, 74, 46], [4, 54, 24, 31, 55, 25], [11, 45, 15, 31, 46, 16], [7, 146, 116, 7, 147, 117], [21, 73, 45, 7, 74, 46], [1, 53, 23, 37, 54, 24], [19, 45, 15, 26, 46, 16], [5, 145, 115, 10, 146, 116], [19, 75, 47, 10, 76, 48], [15, 54, 24, 25, 55, 25], [23, 45, 15, 25, 46, 16], [13, 145, 115, 3, 146, 116], [2, 74, 46, 29, 75, 47], [42, 54, 24, 1, 55, 25], [23, 45, 15, 28, 46, 16], [17, 145, 115], [10, 74, 46, 23, 75, 47], [10, 54, 24, 35, 55, 25], [19, 45, 15, 35, 46, 16], [17, 145, 115, 1, 146, 116], [14, 74, 46, 21, 75, 47], [29, 54, 24, 19, 55, 25], [11, 45, 15, 46, 46, 16], [13, 145, 115, 6, 146, 116], [14, 74, 46, 23, 75, 47], [44, 54, 24, 7, 55, 25], [59, 46, 16, 1, 47, 17], [12, 151, 121, 7, 152, 122], [12, 75, 47, 26, 76, 48], [39, 54, 24, 14, 55, 25], [22, 45, 15, 41, 46, 16], [6, 151, 121, 14, 152, 122], [6, 75, 47, 34, 76, 48], [46, 54, 24, 10, 55, 25], [2, 45, 15, 64, 46, 16], [17, 152, 122, 4, 153, 123], [29, 74, 46, 14, 75, 47], [49, 54, 24, 10, 55, 25], [24, 45, 15, 46, 46, 16], [4, 152, 122, 18, 153, 123], [13, 74, 46, 32, 75, 47], [48, 54, 24, 14, 55, 25], [42, 45, 15, 32, 46, 16], [20, 147, 117, 4, 148, 118], [40, 75, 47, 7, 76, 48], [43, 54, 24, 22, 55, 25], [10, 45, 15, 67, 46, 16], [19, 148, 118, 6, 149, 119], [18, 75, 47, 31, 76, 48], [34, 54, 24, 34, 55, 25], [20, 45, 15, 61, 46, 16]], j.getRSBlocks = function (a, b) { var c = j.getRsBlockTable(a, b); if (void 0 == c) throw new Error("bad rs block @ typeNumber:" + a + "/errorCorrectLevel:" + b); for (var d = c.length / 3, e = [], f = 0; d > f; f++)for (var g = c[3 * f + 0], h = c[3 * f + 1], i = c[3 * f + 2], k = 0; g > k; k++)e.push(new j(h, i)); return e }, j.getRsBlockTable = function (a, b) { switch (b) { case d.L: return j.RS_BLOCK_TABLE[4 * (a - 1) + 0]; case d.M: return j.RS_BLOCK_TABLE[4 * (a - 1) + 1]; case d.Q: return j.RS_BLOCK_TABLE[4 * (a - 1) + 2]; case d.H: return j.RS_BLOCK_TABLE[4 * (a - 1) + 3]; default: return void 0 } }, k.prototype = { get: function (a) { var b = Math.floor(a / 8); return 1 == (1 & this.buffer[b] >>> 7 - a % 8) }, put: function (a, b) { for (var c = 0; b > c; c++)this.putBit(1 == (1 & a >>> b - c - 1)) }, getLengthInBits: function () { return this.length }, putBit: function (a) { var b = Math.floor(this.length / 8); this.buffer.length <= b && this.buffer.push(0), a && (this.buffer[b] |= 128 >>> this.length % 8), this.length++ } }; var l = [[17, 14, 11, 7], [32, 26, 20, 14], [53, 42, 32, 24], [78, 62, 46, 34], [106, 84, 60, 44], [134, 106, 74, 58], [154, 122, 86, 64], [192, 152, 108, 84], [230, 180, 130, 98], [271, 213, 151, 119], [321, 251, 177, 137], [367, 287, 203, 155], [425, 331, 241, 177], [458, 362, 258, 194], [520, 412, 292, 220], [586, 450, 322, 250], [644, 504, 364, 280], [718, 560, 394, 310], [792, 624, 442, 338], [858, 666, 482, 382], [929, 711, 509, 403], [1003, 779, 565, 439], [1091, 857, 611, 461], [1171, 911, 661, 511], [1273, 997, 715, 535], [1367, 1059, 751, 593], [1465, 1125, 805, 625], [1528, 1190, 868, 658], [1628, 1264, 908, 698], [1732, 1370, 982, 742], [1840, 1452, 1030, 790], [1952, 1538, 1112, 842], [2068, 1628, 1168, 898], [2188, 1722, 1228, 958], [2303, 1809, 1283, 983], [2431, 1911, 1351, 1051], [2563, 1989, 1423, 1093], [2699, 2099, 1499, 1139], [2809, 2213, 1579, 1219], [2953, 2331, 1663, 1273]], o = function () { var a = function (a, b) { this._el = a, this._htOption = b }; return a.prototype.draw = function (a) { function g(a, b) { var c = document.createElementNS("http://www.w3.org/2000/svg", a); for (var d in b) b.hasOwnProperty(d) && c.setAttribute(d, b[d]); return c } var b = this._htOption, c = this._el, d = a.getModuleCount(); Math.floor(b.width / d), Math.floor(b.height / d), this.clear(); var h = g("svg", { viewBox: "0 0 " + String(d) + " " + String(d), width: "100%", height: "100%", fill: b.colorLight }); h.setAttributeNS("http://www.w3.org/2000/xmlns/", "xmlns:xlink", "http://www.w3.org/1999/xlink"), c.appendChild(h), h.appendChild(g("rect", { fill: b.colorDark, width: "1", height: "1", id: "template" })); for (var i = 0; d > i; i++)for (var j = 0; d > j; j++)if (a.isDark(i, j)) { var k = g("use", { x: String(i), y: String(j) }); k.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#template"), h.appendChild(k) } }, a.prototype.clear = function () { for (; this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild) }, a }(), p = "svg" === document.documentElement.tagName.toLowerCase(), q = p ? o : m() ? function () { function a() { this._elImage.src = this._elCanvas.toDataURL("image/png"), this._elImage.style.display = "block", this._elCanvas.style.display = "none" } function d(a, b) { var c = this; if (c._fFail = b, c._fSuccess = a, null === c._bSupportDataURI) { var d = document.createElement("img"), e = function () { c._bSupportDataURI = !1, c._fFail && _fFail.call(c) }, f = function () { c._bSupportDataURI = !0, c._fSuccess && c._fSuccess.call(c) }; return d.onabort = e, d.onerror = e, d.onload = f, d.src = "data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==", void 0 } c._bSupportDataURI === !0 && c._fSuccess ? c._fSuccess.call(c) : c._bSupportDataURI === !1 && c._fFail && c._fFail.call(c) } if (this._android && this._android <= 2.1) { var b = 1 / window.devicePixelRatio, c = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (a, d, e, f, g, h, i, j) { if ("nodeName" in a && /img/i.test(a.nodeName)) for (var l = arguments.length - 1; l >= 1; l--)arguments[l] = arguments[l] * b; else "undefined" == typeof j && (arguments[1] *= b, arguments[2] *= b, arguments[3] *= b, arguments[4] *= b); c.apply(this, arguments) } } var e = function (a, b) { this._bIsPainted = !1, this._android = n(), this._htOption = b, this._elCanvas = document.createElement("canvas"), this._elCanvas.width = b.width, this._elCanvas.height = b.height, a.appendChild(this._elCanvas), this._el = a, this._oContext = this._elCanvas.getContext("2d"), this._bIsPainted = !1, this._elImage = document.createElement("img"), this._elImage.style.display = "none", this._el.appendChild(this._elImage), this._bSupportDataURI = null }; return e.prototype.draw = function (a) { var b = this._elImage, c = this._oContext, d = this._htOption, e = a.getModuleCount(), f = d.width / e, g = d.height / e, h = Math.round(f), i = Math.round(g); b.style.display = "none", this.clear(); for (var j = 0; e > j; j++)for (var k = 0; e > k; k++) { var l = a.isDark(j, k), m = k * f, n = j * g; c.strokeStyle = l ? d.colorDark : d.colorLight, c.lineWidth = 1, c.fillStyle = l ? d.colorDark : d.colorLight, c.fillRect(m, n, f, g), c.strokeRect(Math.floor(m) + .5, Math.floor(n) + .5, h, i), c.strokeRect(Math.ceil(m) - .5, Math.ceil(n) - .5, h, i) } this._bIsPainted = !0 }, e.prototype.makeImage = function () { this._bIsPainted && d.call(this, a) }, e.prototype.isPainted = function () { return this._bIsPainted }, e.prototype.clear = function () { this._oContext.clearRect(0, 0, this._elCanvas.width, this._elCanvas.height), this._bIsPainted = !1 }, e.prototype.round = function (a) { return a ? Math.floor(1e3 * a) / 1e3 : a }, e }() : function () { var a = function (a, b) { this._el = a, this._htOption = b }; return a.prototype.draw = function (a) { for (var b = this._htOption, c = this._el, d = a.getModuleCount(), e = Math.floor(b.width / d), f = Math.floor(b.height / d), g = ['<table style="border:0;border-collapse:collapse;">'], h = 0; d > h; h++) { g.push("<tr>"); for (var i = 0; d > i; i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:' + e + "px;height:" + f + "px;background-color:" + (a.isDark(h, i) ? b.colorDark : b.colorLight) + ';"></td>'); g.push("</tr>") } g.push("</table>"), c.innerHTML = g.join(""); var j = c.childNodes[0], k = (b.width - j.offsetWidth) / 2, l = (b.height - j.offsetHeight) / 2; k > 0 && l > 0 && (j.style.margin = l + "px " + k + "px") }, a.prototype.clear = function () { this._el.innerHTML = "" }, a }(); QRCode = function (a, b) { if (this._htOption = { width: 256, height: 256, typeNumber: 4, colorDark: "#000000", colorLight: "#ffffff", correctLevel: d.H }, "string" == typeof b && (b = { text: b }), b) for (var c in b) this._htOption[c] = b[c]; "string" == typeof a && (a = document.getElementById(a)), this._android = n(), this._el = a, this._oQRCode = null, this._oDrawing = new q(this._el, this._htOption), this._htOption.text && this.makeCode(this._htOption.text) }, QRCode.prototype.makeCode = function (a) { this._oQRCode = new b(r(a, this._htOption.correctLevel), this._htOption.correctLevel), this._oQRCode.addData(a), this._oQRCode.make(), this._el.title = a, this._oDrawing.draw(this._oQRCode), this.makeImage() }, QRCode.prototype.makeImage = function () { "function" == typeof this._oDrawing.makeImage && (!this._android || this._android >= 3) && this._oDrawing.makeImage() }, QRCode.prototype.clear = function () { this._oDrawing.clear() }, QRCode.CorrectLevel = d }();</script>
+    <script>
+        const $ = s => document.querySelector(s), R = n => '₹' + Math.round(n).toLocaleString('en-IN'), STAT = ['Placed', 'Preparing', 'Ready', 'Served'], KEY = 'spice-v3';
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const get = (s, k) => { try { return window[s].getItem(k) } catch (e) { return null } }, put = (s, k, v) => { try { v === null ? window[s].removeItem(k) : window[s].setItem(k, v) } catch (e) { } };
+        function seedData() {
+            const menu = [['Masala Chai', 40, '🍵'], ['Cold Coffee', 120, '🥤'], ['Veg Sandwich', 110, '🥪'], ['Paneer Pizza', 260, '🍕'], ['Veg Burger', 130, '🍔'], ['White Pasta', 220, '🍝'], ['Brownie', 140, '🍫']].map((m, i) => ({ id: i, name: m[0], price: m[1], icon: m[2], on: true }));
+            let s = 11; const rnd = n => (s = (s * 16807) % 2147483647) % n, orders = [], now = Date.now(), today = new Date().setHours(0, 0, 0, 0);
+            for (let d = 29; d >= 0; d--)for (let j = 0, k = d ? 5 + rnd(6) : 4; j < k; j++) {
+                const x = new Date(); x.setDate(x.getDate() - d); x.setHours([10, 13, 13, 14, 17, 19, 20, 20, 21][rnd(9)], rnd(60), 0, 0);
+                const at = +x > now ? Math.max(now - (j + 1) * 6e4, today) : +x, m = menu[[0, 0, 0, 1, 1, 2, 3, 4, 4, 5, 6][rnd(11)]]; orders.push({ at, phone: 'Sample', items: [{ name: m.name, price: m.price, q: 1 + rnd(3) }], status: 3, paid: true, note: '' })
+            }
+            let n = 1001; orders.sort((a, b) => a.at - b.at).forEach(o => o.id = n++); return { menu, orders, calls: [], next: n, nid: menu.length }
+        }
+        let db; const load = () => { try { db = JSON.parse(get('localStorage', KEY)) } catch (e) { db = null } if (!db) { db = db || seedData(); save() } }, save = () => put('localStorage', KEY, JSON.stringify(db));
+        load();
+        const isCustomer = location.hash == '#menu', isAdmin = location.hash == '#admin';
+        let cid = get('localStorage', 'cid') || Math.random().toString(36).slice(2); put('localStorage', 'cid', cid);
+        let signed = get('sessionStorage', 'admin') == '1', page = 'Dashboard', screen = 'home', drawer = false, cart = {}, phoneNo = '', note = '', stars = 0, filter = 'Active', chat = [{ t: 'Namaste! Sales ke baare mein pucho, ya report banane ko bolo.' }];
+        const total = o => o.items.reduce((s, i) => s + i.price * i.q, 0), live = o => o.status >= 0, sum = a => a.reduce((s, o) => s + total(o), 0);
+        const range = d => { const s = new Date(); s.setHours(0, 0, 0, 0); s.setDate(s.getDate() - d + 1); return db.orders.filter(o => live(o) && o.at >= +s) };
+        const time = t => new Date(t).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), sname = o => o.status < 0 ? 'Cancelled' : STAT[o.status];
+        const items = o => o.items.map(i => i.q + ' × ' + esc(i.name)).join(', ');
+        function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e.t); e.t = setTimeout(() => e.style.display = 'none', 2800) }
+        function beep() { try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); g.gain.value = .1; o.frequency.value = 920; o.start(); o.stop(a.currentTime + .3); o.onended = () => a.close() } catch (e) { } }
+
+        function customer() {
+            const back = '<button data-go="home">← Back</button>', waiting = db.calls.some(c => c.cid == cid && c.state != 'Done'), sel = db.menu.filter(m => m.on && cart[m.id]), bill = sel.reduce((s, m) => s + cart[m.id] * m.price, 0), count = sel.reduce((s, m) => s + cart[m.id], 0); let h = '';
+            if (screen == 'home') h = `<div class="c"><h2 style="margin:10px 0 0">🍽️ Spice Cafe</h2><span class="mut">Welcome! Kya lenge?</span></div><div class="tiles"><button data-go="menu"><span>📖</span>Menu / Order</button><button data-waiter ${waiting ? 'disabled' : ''}><span>🔔</span>${waiting ? 'Waiter coming' : 'Call Waiter'}</button><button data-go="review"><span>⭐</span>Google Review</button></div>`;
+            if (screen == 'menu') h = back + db.menu.map(m => `<div class="card row"><span style="font-size:28px">${m.icon}</span><div class="grow"><b>${esc(m.name)}</b><div>${R(m.price)}</div></div>${!m.on ? '<span class="mut">Out of stock</span>' : cart[m.id] ? `<button data-q="${m.id}:-1">−</button><b>${cart[m.id]}</b><button data-q="${m.id}:1">+</button>` : `<button data-q="${m.id}:1">Add</button>`}</div>`).join('') + (bill ? `<button class="p" data-go="pay" style="width:100%;position:sticky;bottom:8px">${count} item · ${R(bill)} · Aage badho</button>` : '');
+            if (screen == 'pay') h = `<button data-go="menu">← Menu</button><div class="card">${sel.map(m => `<div class="row"><span class="grow">${cart[m.id]} × ${esc(m.name)}</span>${R(cart[m.id] * m.price)}</div>`).join('')}<hr><b>Total ${R(bill)}</b></div><form id="order"><input id="num" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit mobile number" value="${esc(phoneNo)}"><input id="note" placeholder="Special instruction (optional)" value="${esc(note)}" style="margin:8px 0"><button class="p" style="width:100%" ${bill ? '' : 'disabled'}>Order place karo</button></form>`;
+            if (screen == 'review') h = back + `<div class="c" style="padding-top:60px"><h3>Kaisa laga?</h3><div class="stars">${[1, 2, 3, 4, 5].map(n => `<button data-star="${n}" aria-label="${n} star">${n <= stars ? '★' : '☆'}</button>`).join('')}</div><button class="p" data-google>Google pe review likho</button></div>`;
+            const mine = db.orders.filter(o => o.cid == cid).reverse();
+            if (mine.length) h += `<button class="p tab" data-drawer="1">🧾 My Orders (${mine.length})</button>`;
+            if (mine.length && drawer) h += `<div class="shade"><div class="drawer" role="dialog" aria-label="My Orders"><div class="row"><h3 class="grow">My Orders</h3><button data-drawer="0" aria-label="Close">✕</button></div>${mine.map(o => `<div class="card"><b>Order #${o.id}</b> · ${R(total(o))}<div class="mut">${items(o)}</div>${o.status < 0 ? '<b>Cancelled</b>' : `<div class="steps">${STAT.map((s, i) => `<span class="${i <= o.status ? 'd' : ''}">${s}</span>`).join('')}</div>`}</div>`).join('')}</div></div>`;
+            $('#app').innerHTML = `<div class="customer">${h}</div>`;
+        }
+
+        const HEAD = ['Order No', 'Date', 'Time', 'Mobile', 'Items', 'Qty', 'Total', 'Status', 'Payment'];
+        const row = o => [o.id, new Date(o.at).toLocaleDateString('en-IN'), time(o.at), o.phone, o.items.map(i => i.name + ' x' + i.q).join('; '), o.items.reduce((s, i) => s + i.q, 0), total(o), sname(o), o.paid ? 'Paid' : 'Unpaid'];
+        const orderCard = o => `<div class="card"><div class="row"><b class="grow">#${o.id} · ${time(o.at)}</b><span class="chip">${sname(o)}</span></div><div>${items(o)} · <b>${R(total(o))}</b></div><div class="mut">📞 ${esc(o.phone)}${o.note ? ' · Note: ' + esc(o.note) : ''}</div><div class="row" style="margin-top:8px">${o.status >= 0 && o.status < 3 ? `<button class="p" data-adv="${o.id}">Mark ${STAT[o.status + 1]}</button><button data-cancel="${o.id}">Cancel</button>` : ''}${o.status >= 0 && !o.paid ? `<button data-pay="${o.id}">Mark paid</button>` : o.paid ? '<span class="mut">✓ Paid</span>' : ''}</div></div>`;
+        function admin() {
+            if (!signed) { $('#app').innerHTML = `<div class="entry"><form id="login" class="card login"><h2>🍽️ Spice Cafe</h2><p class="mut">Admin sign in</p><input id="em" type="email" placeholder="Email" required autocomplete="username"><input id="pw" type="password" placeholder="Password" required autocomplete="current-password"><button class="p" style="width:100%;margin-top:6px">Sign in</button><p class="mut c">Demo: owner@demo.com / demo123</p><p class="mut c">Contact: <a href="tel:+919520560204">+91 95205 60204</a></p></form></div>`; return }
+            const active = db.orders.filter(o => o.status >= 0 && o.status < 3), calls = db.calls.filter(c => c.state != 'Done');
+            const nav = [['Dashboard'], ['Orders', active.length], ['Menu'], ['QR Code'], ['Google Sheet'], ['AI Agent']];
+            let h = `<h2>${page}</h2>`;
+            if (page == 'Dashboard') {
+                const t = range(1), days = [6, 5, 4, 3, 2, 1, 0].map(d => { const a = new Date(); a.setDate(a.getDate() - d); return [a.toLocaleDateString('en-IN', { weekday: 'short' }), sum(db.orders.filter(o => live(o) && new Date(o.at).toDateString() == a.toDateString()))] }), max = Math.max(1, ...days.map(d => d[1]));
+                h += `<div class="stats">${[["Today's sale", R(sum(t))], ["Today's orders", t.length], ['Pending orders', active.length], ['Waiter calls', calls.length]].map(x => `<div class="card">${x[0]}<b>${x[1]}</b></div>`).join('')}</div><div class="card"><b>Last 7 days sale</b><div class="bars">${days.map(d => `<div>${R(d[1])}<i style="height:${d[1] / max * 120}px"></i>${d[0]}</div>`).join('')}</div></div>`
+            }
+            if (page == 'Orders') {
+                const list = db.orders.filter(o => filter == 'Active' ? o.status >= 0 && o.status < 3 : filter == 'Completed' ? o.status == 3 : o.status < 0).reverse().slice(0, 30);
+                h += `<div class="row">${['Active', 'Completed', 'Cancelled'].map(f => `<button data-filter="${f}" class="${f == filter ? 'p' : ''}">${f}</button>`).join('')}</div>` + calls.map(c => `<div class="card row"><span class="grow">🔔 Waiter call · ${time(c.at)} · ${c.state}</span><button data-done="${c.id}">Resolved</button></div>`).join('') + (list.map(orderCard).join('') || '<p class="mut">Is list mein koi order nahi. Customer menu se order karke dekho.</p>')
+            }
+            if (page == 'Menu') h += db.menu.map(m => `<div class="card row"><span>${m.icon}</span><input class="grow" style="width:130px" value="${esc(m.name)}" data-name="${m.id}" aria-label="Name"><input type="number" min="1" style="width:90px" value="${m.price}" data-price="${m.id}" aria-label="Price"><button data-stock="${m.id}">${m.on ? '✅ In stock' : '❌ Out'}</button><button data-del="${m.id}" aria-label="Delete">🗑️</button></div>`).join('') + '<form id="add" class="row"><input class="grow" style="width:130px" id="an" placeholder="Naya item" required><input id="ap" type="number" min="1" style="width:90px" placeholder="₹" required><button class="p">Add item</button></form>';
+            if (page == 'QR Code') h += `<div class="card c"><p>Customer ye QR scan karega to menu khulega.</p><div id="qr" style="width:max-content;margin:12px auto;background:#fff;padding:12px"></div><a class="btn" href="#menu" target="_blank" rel="opener">Customer menu naye tab mein kholo ↗</a></div>`;
+            if (page == 'Google Sheet') h += `<div class="row" style="margin-bottom:8px"><span class="grow mut">Sheet preview (abhi asli Google Sheet se juda nahi)</span><button data-csv="30">Download CSV</button></div><div class="scroll"><table><tr>${HEAD.map(x => `<th>${x}</th>`).join('')}</tr>${[...db.orders].reverse().slice(0, 50).map(o => `<tr>${row(o).map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+            if (page == 'AI Agent') h += `<div class="card"><div id="chat">${chat.map(m => `<div class="msg${m.me ? ' me' : ''}">${esc(m.t)}${m.d ? `<br><button data-csv="${m.d}">Download report (CSV)</button>` : ''}</div>`).join('')}</div><div class="row">${['Aaj ki sale?', 'Weekly sales report banao', 'Monthly report', 'Sabse zyada kya bika?'].map(s => `<button data-s="${s}">${s}</button>`).join('')}</div><form id="ask" class="row" style="margin-top:8px"><input class="grow" id="q" style="width:auto" placeholder="Bolo: weekly sales report banao"><button class="p">Send</button></form></div>`;
+            $('#app').innerHTML = `<div class="shell"><aside><b style="padding:4px 12px 12px">🍽️ Spice Cafe</b>${nav.map(([n, b]) => `<button data-page="${n}" class="${n == page ? 'on' : ''}">${n}${b ? `<i>${b}</i>` : ''}</button>`).join('')}<span class="grow"></span><button data-reset>Reset demo</button><button data-out>Sign out</button></aside><main>${h}</main></div>`;
+            if (page == 'QR Code') new QRCode($('#qr'), { text: location.href.split('#')[0] + '#menu', width: 220, height: 220 });
+            if (page == 'AI Agent') $('#chat').scrollTop = 1e9;
+        }
+        function table() { $('#app').innerHTML = '<div class="entry"><div class="card login c"><h2>🍽️ Spice Cafe</h2><p class="mut">Scan karke order karo</p><div id="qr" style="width:max-content;margin:12px auto;background:#fff;padding:8px"></div><p class="mut">Phone camera se QR scan karo</p></div></div>'; new QRCode($('#qr'), { text: location.href.split('#')[0] + '#menu', width: 220, height: 220 }) }
+        function popup() { const c = isAdmin && signed && db.calls.find(c => c.state == 'New'); $('#pop').innerHTML = c ? `<div class="pop"><div role="alertdialog"><div style="font-size:56px">🔔</div><h2>Customer waiter bula raha hai</h2><p class="mut">${time(c.at)}</p><button class="p" data-accept="${c.id}">Accept</button></div></div>` : '' }
+        function answer(s) {
+            const q = s.toLowerCase(), has = (...w) => w.some(x => q.includes(x));
+            if (!has('report', 'sale', 'revenue', 'kamai', 'best', 'zyada', 'sell', 'kam', 'worst', 'peak', 'busy', 'order')) return { t: 'Main sales report, total sale, best ya kam bikne wale item aur busy time bata sakta hoon.' };
+            const d = has('month', 'mahin') ? 30 : has('week', 'haft') ? 7 : 1, a = range(d), lab = d == 1 ? 'Aaj' : 'Last ' + d + ' days', m = {}; db.menu.forEach(x => m[x.name] = 0); a.forEach(o => o.items.forEach(i => m[i.name] = (m[i.name] || 0) + i.q));
+            const it = Object.entries(m).sort((x, y) => y[1] - x[1]), h = {}; a.forEach(o => { const k = new Date(o.at).getHours(); h[k] = (h[k] || 0) + 1 }); const pk = Object.entries(h).sort((x, y) => y[1] - x[1])[0];
+            if (!a.length || !it.length) return { t: lab + ': abhi data nahi hai.' };
+            if (has('report')) return { t: `📊 Sales report (${lab})\nTotal sale: ${R(sum(a))}\nOrders: ${a.length}\nAverage order: ${R(sum(a) / a.length)}\nBest seller: ${it[0][0]} (${it[0][1]})\nSabse kam: ${it.at(-1)[0]} (${it.at(-1)[1]})\nBusy time: ${pk[0]}:00`, d };
+            if (has('kam bik', 'worst', 'least')) return { t: `${lab}: ${it.at(-1)[0]} sabse kam bika (${it.at(-1)[1]}).` };
+            if (has('best', 'zyada', 'sell')) return { t: `${lab}: ${it[0][0]} sabse zyada bika (${it[0][1]}).` };
+            if (has('peak', 'busy')) return { t: `${lab}: sabse busy time ${pk[0]}:00 (${pk[1]} orders).` };
+            return { t: `${lab}: ${R(sum(a))} ki sale, ${a.length} orders.` }
+        }
+        const ask = t => { chat.push({ t, me: 1 }, answer(t)); render() };
+        function csv(d) { const data = [HEAD, ...range(d).map(row)].map(r => r.map(c => `"${String(c).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`).join(',')).join('\n'), l = document.createElement('a'); l.href = URL.createObjectURL(new Blob(['\ufeff' + data], { type: 'text/csv' })); l.download = 'sales-' + d + '-days.csv'; l.click() }
+        const render = () => { isCustomer ? customer() : isAdmin ? admin() : table(); popup() };
+        const commit = () => { save(); render() };
+        document.addEventListener('click', e => {
+            const b = e.target.closest('button'); if (!b) return; const d = b.dataset, order = id => db.orders.find(o => o.id == id);
+            if (d.page) { page = d.page; render() } if (d.filter) { filter = d.filter; render() } if (d.s) ask(d.s); if (d.csv) csv(+d.csv);
+            if (d.drawer) { drawer = d.drawer == '1'; render() }
+            if (d.go) { screen = d.go; render(); scrollTo(0, 0) }
+            if (d.q) { const [i, n] = d.q.split(':').map(Number); cart[i] = Math.max(0, (cart[i] || 0) + n); render() }
+            if (d.star) { stars = +d.star; render() } if ('google' in d) toast('Demo: asli version mein Google review page khulega');
+            if ('waiter' in d) { load(); db.calls.push({ id: Date.now(), cid, at: Date.now(), state: 'New' }); toast('Waiter ko bula diya'); commit() }
+            if (d.accept || d.done) { load(); const c = db.calls.find(c => c.id == (d.accept || d.done)); if (c) c.state = d.accept ? 'Accepted' : 'Done'; if (d.accept) { page = 'Orders'; filter = 'Active' } commit() }
+            if (d.adv || d.cancel || d.pay) { load(); const o = order(d.adv || d.cancel || d.pay); if (d.adv && o.status < 3) o.status++; if (d.cancel) o.status = -1; if (d.pay) o.paid = true; commit() }
+            if (d.stock) { const m = db.menu.find(m => m.id == d.stock); m.on = !m.on; commit() }
+            if (d.del) { db.menu = db.menu.filter(m => m.id != d.del); commit() }
+            if ('out' in d) { signed = false; put('sessionStorage', 'admin', null); render() }
+            if ('reset' in d && confirm('Saara demo data reset karein?')) { db = seedData(); commit() }
+        });
+        document.addEventListener('input', e => { if (e.target.id == 'num') phoneNo = e.target.value; if (e.target.id == 'note') note = e.target.value });
+        document.addEventListener('change', e => {
+            const t = e.target, d = t.dataset;
+            if (d.name !== undefined && t.value.trim()) { db.menu.find(m => m.id == d.name).name = t.value.trim(); save() }
+            if (d.price !== undefined && +t.value > 0) { db.menu.find(m => m.id == d.price).price = +t.value; save() }
+        });
+        document.addEventListener('submit', e => {
+            e.preventDefault(); const id = e.target.id;
+            if (id == 'login') { if ($('#em').value.trim().toLowerCase() == 'owner@demo.com' && $('#pw').value == 'demo123') { signed = true; put('sessionStorage', 'admin', '1'); render() } else toast('Email ya password galat hai') }
+            if (id == 'order') {
+                load(); const list = db.menu.filter(m => m.on && cart[m.id]).map(m => ({ name: m.name, price: m.price, q: cart[m.id] })); if (!list.length) return;
+                db.orders.push({ id: db.next++, at: Date.now(), cid, phone: phoneNo, items: list, note, status: 0, paid: false }); cart = {}; note = ''; screen = 'home'; drawer = true; toast('Order #' + (db.next - 1) + ' place ho gaya'); commit()
+            }
+            if (id == 'add') { const n = $('#an').value.trim(), p = +$('#ap').value; if (n && p > 0) { db.menu.push({ id: db.nid++, name: n, price: p, icon: '🍽️', on: true }); commit() } }
+            if (id == 'ask') { const v = $('#q').value.trim(); if (v) ask(v) }
+        });
+        addEventListener('storage', e => {
+            if (e.key != KEY) return; const n = db.next, c = db.calls.length; load();
+            if (isAdmin && signed) { if (db.next > n) { beep(); toast('Naya order aaya!') } if (db.calls.length > c) beep(); if (page == 'Menu' || page == 'AI Agent') { popup(); return } } render()
+        });
+        addEventListener('hashchange', () => location.reload());
+        render();
+    </script>
+</body>
+
+</html>
